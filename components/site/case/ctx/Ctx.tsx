@@ -30,7 +30,7 @@ export function Ctx() {
     const p = c?.closest('.page')
     if (!c || !p) return
     const atualizar = () => {
-      const h = p.querySelector<HTMLElement>('.sh')
+      const h = document.querySelector<HTMLElement>('.sh')
       const hero = p.querySelector('.hero')
       const hh = h ? h.offsetHeight : 0
       const hb = hero ? hero.getBoundingClientRect().bottom : window.scrollY > 0 ? 0 : window.innerHeight
@@ -81,7 +81,7 @@ export function Ctx() {
     const p = ref.current?.closest('.page')
     const t = p ? alvos(p)[i] : null
     if (!p || !t) return
-    const hh = p.querySelector<HTMLElement>('.sh')?.offsetHeight ?? 0
+    const hh = document.querySelector<HTMLElement>('.sh')?.offsetHeight ?? 0
     const sp = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sp')) || 80
     const off = i === 0 ? Math.max(0, hh - sp) : hh + 24
     const y = t.getBoundingClientRect().top + window.pageYOffset - off
