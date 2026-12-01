@@ -1,0 +1,10 @@
+.stats-sec .chap-h { margin-bottom: 56px; }
+.stats { display: grid; grid-template-columns: repeat(var(--n,4),minmax(0,1fr)); column-gap: var(--gut); row-gap: var(--gut); }
+.stat { border-top: 1px dashed rgb(196, 196, 196); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.stat b { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 80px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.stat span { font-size: 12px; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+@media (max-width: 1040px) { .stats { grid-template-columns: repeat(2, minmax(0px, 1fr)); } }
+.stat { background: rgb(247, 247, 240); border: 0px; border-radius: 8px; padding: 24px; gap: 40px; justify-content: space-between; }
+.stat b { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .stats, .stats[data-n="3"] { grid-template-columns: 1fr; } }
+#c1 > section.sec.wrap.stats-sec > div.chap-h { margin-bottom: 64px !important; }
