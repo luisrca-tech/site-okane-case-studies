@@ -140,9 +140,9 @@ function Chapter({ c }: { c: Chap }) {
   return (
     <section className="chap" data-part={c.part}>
       <div className="chap-h">
-        <p className="lbl">Part {c.part}</p>
+        <p className="lbl">{`Part ${c.part}`}</p>
         <h3>{c.titulo}</h3>
-        <span className="cnt">{n} questions</span>
+        <span className="cnt">{`${n} questions`}</span>
       </div>
       <div className="qa-a" style={{ '--qh': '300px' } as CSSProperties}>
         <div className="qa-a-l">
@@ -150,7 +150,7 @@ function Chapter({ c }: { c: Chap }) {
             <div className="deck">
               {c.qs.map((q, i) => (
                 <div key={q.n} className={`rcard ${i === 0 ? 's-cur' : i === 1 ? 's-next' : 's-far'}`} data-i={i}>
-                  <span className="qn">{q.n} · Okane asks</span>
+                  <span className="qn">{`${q.n} · Okane asks`}</span>
                   <p>{q.q}</p>
                 </div>
               ))}
@@ -161,7 +161,7 @@ function Chapter({ c }: { c: Chap }) {
           {c.qs.map((q, i) => (
             <div key={q.n} className={`qa-a-ans${i === 0 ? ' is-on' : ''}`}>
               <p className="qa-a-q">
-                <span className="qn">{q.n}</span> {q.q}
+                <span className="qn">{q.n}</span>{` ${q.q}`}
               </p>
               <span className="spk">{SPEAKER}</span>
               {q.a.map((t, k) => (
@@ -181,7 +181,7 @@ function Mod({ lbl, b, rest, children }: { lbl: string; b: string; rest: string;
       <div className="mod-h">
         <p className="lbl">{lbl}</p>
         <p className="mod-t">
-          <b>{b}</b> {rest}
+          <b>{b}</b>{` ${rest}`}
           {lbl === 'Website' && (
             <a href="https://www.aeraboston.com" className="lnk lnk-b" target="_blank" rel="noopener noreferrer">
               Visit aeraboston.com
