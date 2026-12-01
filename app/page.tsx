@@ -6,12 +6,10 @@ export const metadata = metadataPara('/')
 
 export default function Home() {
   return (
-    <>
+    <div id="c1" className="page" data-case="1" data-slug="aera">
       <Ctx />
-      <main>
-        <Hero />
-        <div style={{ minHeight: '300vh' }} />
-      </main>
-    </>
+      <Hero />
+      <div style={{ minHeight: '300vh' }} />
+    </div>
   )
 }
