@@ -32,10 +32,11 @@ export function Ctx() {
     const atualizar = () => {
       const h = p.querySelector<HTMLElement>('.sh')
       const hero = p.querySelector('.hero')
-      if (!h || !hero) return
+      const hh = h ? h.offsetHeight : 0
+      const hb = hero ? hero.getBoundingClientRect().bottom : window.scrollY > 0 ? 0 : window.innerHeight
       const nw = p.querySelector('.next-wrap')
       const nt = nw ? nw.getBoundingClientRect().top : 1e9
-      const on = hero.getBoundingClientRect().bottom <= h.offsetHeight + 1 && nt > window.innerHeight * 0.97
+      const on = hb <= hh + 1 && nt > window.innerHeight * 0.97
       c.classList.toggle('on', on)
       c.setAttribute('aria-hidden', on ? 'false' : 'true')
       if (!on) return
@@ -61,7 +62,6 @@ export function Ctx() {
         }
       })
       const w = p.querySelector('.next-wrap')
-      const hb = hero.getBoundingClientRect().bottom
       const wt = w ? w.getBoundingClientRect().top : hb + window.innerHeight * 3
       const total = Math.max(1, wt - hb - window.innerHeight)
       const pos = Math.min(1, Math.max(0, (0 - hb) / total))

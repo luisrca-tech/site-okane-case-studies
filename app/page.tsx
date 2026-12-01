@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Ctx />
-      <main className="nw-base">
+      <main className="nw-base" style={{ minHeight: '300vh' }}>
         <h1>{site.marca}</h1>
         <p>{site.descricao}</p>
       </main>
