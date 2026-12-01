@@ -21,6 +21,15 @@ export function Sec3() {
   const [ini, setIni] = useState(true)
   const [fim, setFim] = useState(false)
 
+  const [add, setAdd] = useState<Set<string>>(new Set())
+  const todos = add.size === PRODUTOS.length
+  const alterna = (n: string) =>
+    setAdd((s) => {
+      const x = new Set(s)
+      if (!x.delete(n)) x.add(n)
+      return x
+    })
+
   const trilho = () => raiz.current?.querySelector<HTMLElement>('.shop-rail') ?? null
 
   const progresso = useCallback(() => {
@@ -63,9 +72,13 @@ export function Sec3() {
         <div className="sec-h">
           <h2 className="serif-l">Shop this project</h2>
           <p>The same products behind Aera, ready for your next building.</p>
-          <a href="#" className="btn btn-y push">
-            Add all to cart
-          </a>
+          <button
+            type="button"
+            className="btn btn-y push"
+            onClick={() => setAdd(new Set(PRODUTOS.map((p) => p.nome)))}
+          >
+            {todos ? 'All added to cart' : 'Add all to cart'}
+          </button>
         </div>
         <DragRail rotulo="Products from this project" className="shop-rail">
           {PRODUTOS.map((p) => (
@@ -91,9 +104,15 @@ export function Sec3() {
                   <h5>{p.nome}</h5>
                   <span className="price">[Price]</span>
                 </div>
-                <button type="button" className="sq" aria-label={`Add ${p.nome} to cart`}>
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                    <path d="M8 3v10M3 8h10" />
+                <button
+                  type="button"
+                  className="sq"
+                  aria-label={`Add ${p.nome} to cart`}
+                  aria-pressed={add.has(p.nome)}
+                  onClick={() => alterna(p.nome)}
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={add.has(p.nome) ? 'M3 8.5l3.5 3.5L13 4.5' : 'M8 3v10M3 8h10'} />
                   </svg>
                 </button>
               </div>
