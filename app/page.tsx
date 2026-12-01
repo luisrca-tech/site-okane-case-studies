@@ -2,6 +2,7 @@ import { metadataPara } from '@/lib/naranja/metadata'
 import { Ctx } from '@/components/site/case/ctx/Ctx'
 import { Hero } from '@/components/site/case/hero/Hero'
 import { Sec } from '@/components/site/case/sec/Sec'
+import { Wrap } from '@/components/site/case/wrap/Wrap'
 
 export const metadata = metadataPara('/')
 
@@ -11,6 +12,7 @@ export default function Home() {
       <Ctx />
       <Hero />
       <Sec />
+      <Wrap />
       <div style={{ minHeight: '300vh' }} />
     </div>
   )
