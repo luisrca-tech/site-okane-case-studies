@@ -20,7 +20,7 @@ export const site: ConfigSite = {
   "descricao": "Okane case studies: marketing renderings, branding, brochures and websites created for real estate developments.",
   "idioma": "en",
   "logo": null,
-  "og": null,
+  "og": "/og/compartilhamento.jpg",
   "cores": {
     "fundo": "#ffffff",
     "texto": "#111111",
