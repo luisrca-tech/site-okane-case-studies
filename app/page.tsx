@@ -4,6 +4,7 @@ import { Hero } from '@/components/site/case/hero/Hero'
 import { Sec } from '@/components/site/case/sec/Sec'
 import { Sec2 } from '@/components/site/case/sec-2/Sec2'
 import { Sec3 } from '@/components/site/case/sec-3/Sec3'
+import { NextWrap } from '@/components/site/case/next-wrap/NextWrap'
 import { Wrap } from '@/components/site/case/wrap/Wrap'
 
 export const metadata = metadataPara('/')
@@ -17,7 +18,7 @@ export default function Home() {
       <Wrap />
       <Sec2 />
       <Sec3 />
-      <div style={{ minHeight: '300vh' }} />
+      <NextWrap />
     </div>
   )
 }
