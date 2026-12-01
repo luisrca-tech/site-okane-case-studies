@@ -24,6 +24,9 @@ html { text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: rgba(36, 
 html.lenis, html.lenis body { height: auto; }
 body { margin: 0px; background: var(--white); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
+p { margin: 0px; }
+.wrap { padding-left: var(--g); padding-right: var(--g); max-width: calc(1728px + 2 * var(--g)); margin-left: auto; margin-right: auto; }
+.ph { background-color: var(--paper-2); background-size: cover; background-position: center center; border-radius: var(--r); width: 100%; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0px 26px; border-radius: var(--r); border: 1px solid transparent; font-size: 16px; text-decoration: none; white-space: nowrap; cursor: pointer; background: none; }
 .btn-y { background: var(--yellow); color: var(--ink); }
 .btn-y:hover { filter: brightness(0.96); }
