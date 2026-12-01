@@ -36,7 +36,7 @@ export function Sec() {
             <div>
               <dt>Investment</dt>
               <dd>
-                $35,000 ·{' '}
+                {'$35,000 · '}
                 <details>
                   <summary>See list</summary>
                   <ul>
